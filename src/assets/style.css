@@ -1,0 +1,183 @@
+/* Styles globaux pour l'application d'authentification */
+
+/* Conteneur principal centré sur la page */
+.auth-container {
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  background-color: #f5f5f5;
+}
+
+/* Carte d'authentification (formulaire) */
+.auth-card {
+  background-color: white;
+  border-radius: 8px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  padding: 40px;
+  width: 100%;
+  max-width: 400px;
+}
+
+/* Titre principal (Connexion / Créer un compte) */
+.auth-title {
+  font-size: 32px;
+  font-weight: 700;
+  color: #2c3e50;
+  margin-bottom: 8px;
+  text-align: left;
+}
+
+/* Sous-titre descriptif */
+.auth-subtitle {
+  font-size: 14px;
+  color: #7f8c8d;
+  margin-bottom: 24px;
+  text-align: left;
+}
+
+/* Formulaire d'authentification */
+.auth-form {
+  width: 100%;
+}
+
+/* Groupe de champs de formulaire */
+.form-group {
+  margin-bottom: 16px;
+}
+
+/* Champs de saisie (input) */
+.form-input {
+  width: 100%;
+  padding: 14px 16px;
+  border: 1px solid #e0e0e0;
+  border-radius: 4px;
+  font-size: 14px;
+  color: #2c3e50;
+  background-color: #fafafa;
+  transition: all 0.3s ease;
+}
+
+/* Champs de saisie au focus */
+.form-input:focus {
+  outline: none;
+  border-color: #fdb913;
+  background-color: white;
+}
+
+/* Placeholder des champs */
+.form-input::placeholder {
+  color: #95a5a6;
+}
+
+/* Bouton de soumission */
+.btn-submit {
+  width: 100%;
+  padding: 14px;
+  background-color: #fdb913;
+  color: white;
+  font-size: 16px;
+  font-weight: 600;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  margin-top: 8px;
+  transition: background-color 0.3s ease;
+}
+
+/* Bouton au survol */
+.btn-submit:hover {
+  background-color: #e5a711;
+}
+
+/* Bouton actif (cliqué) */
+.btn-submit:active {
+  transform: scale(0.98);
+}
+
+/* Pied de page avec liens */
+.auth-footer {
+  margin-top: 24px;
+  text-align: center;
+}
+
+/* Texte du pied de page */
+.auth-footer p {
+  font-size: 14px;
+  color: #7f8c8d;
+  margin-bottom: 8px;
+}
+
+/* Lien de navigation */
+.auth-link {
+  color: #fdb913;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 14px;
+  transition: color 0.3s ease;
+}
+
+/* Lien au survol */
+.auth-link:hover {
+  color: #e5a711;
+  text-decoration: underline;
+}
+
+/* Conteneur de message (succès/erreur) */
+.message {
+  padding: 12px 16px;
+  border-radius: 4px;
+  margin-bottom: 20px;
+  font-size: 14px;
+  text-align: center;
+}
+
+/* Message de succès (vert) */
+.success-message {
+  background-color: #d4edda;
+  border: 1px solid #c3e6cb;
+  color: #155724;
+}
+
+/* Message d'erreur (rouge) */
+.error-message {
+  background-color: #f8d7da;
+  border: 1px solid #f5c6cb;
+  color: #721c24;
+}
+
+/* Responsive - Tablettes */
+@media (max-width: 768px) {
+  .auth-card {
+    padding: 30px 24px;
+  }
+  
+  .auth-title {
+    font-size: 28px;
+  }
+}
+
+/* Responsive - Mobiles */
+@media (max-width: 480px) {
+  .auth-container {
+    padding: 16px;
+  }
+  
+  .auth-card {
+    padding: 24px 20px;
+  }
+  
+  .auth-title {
+    font-size: 24px;
+  }
+  
+  .form-input {
+    padding: 12px 14px;
+  }
+  
+  .btn-submit {
+    padding: 12px;
+  }
+}
