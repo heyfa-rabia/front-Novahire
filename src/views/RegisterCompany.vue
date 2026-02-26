@@ -1,5 +1,5 @@
 <template>
-  <div class="auth-container">
+  <div class="auth-container auth-scaled">
     <div class="auth-card">
       <!-- Header -->
       <div class="auth-header">
@@ -537,7 +537,7 @@
 </template>
 
 <script>
-import logoUrl from '@/assets/Logo_NovaHire.jpeg'
+import logoUrl from '@/assets/Logo_NovaHire.png'
 
 export default {
   name: 'RegisterCompany',
@@ -912,7 +912,12 @@ export default {
   width: 100%;
   animation: slideUp 0.5s ease-out;
   max-height: 90vh;
+  box-sizing: border-box;
   overflow-y: auto;
+}
+
+.auth-container.auth-scaled {
+  overflow-x: hidden;
 }
 
 @keyframes slideUp {
@@ -932,7 +937,7 @@ export default {
 }
 
 .logo {
-  height: 140px;
+  height: 80px;
   margin-bottom: 18px;
   object-fit: contain;
   filter: drop-shadow(0 4px 8px rgba(247, 201, 2, 0.2));
@@ -1035,11 +1040,19 @@ export default {
 
 .step-indicator.completed .step-number {
   background: #27AE60;
-  color: white;
+  color: transparent;
+  position: relative;
 }
 
 .step-indicator.completed .step-number:before {
-  content: '✓';
+  content: '';
+  width: 6px;
+  height: 12px;
+  border-right: 2px solid white;
+  border-bottom: 2px solid white;
+  transform: rotate(45deg);
+  position: absolute;
+  top: 7px;
 }
 
 .step-label {
@@ -1359,7 +1372,6 @@ textarea {
   transition: color 0.3s;
   font-weight: 500;
 }
-
 .auth-link:hover {
   color: #0D1821;
   text-decoration: underline;

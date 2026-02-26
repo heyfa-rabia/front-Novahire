@@ -25,6 +25,16 @@ body {
   width: 100%;
   min-height: 100%;
   font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+  --app-scale: 1.08;
+  zoom: var(--app-scale);
+}
+
+@supports not (zoom: 1) {
+  body {
+    transform: scale(var(--app-scale));
+    transform-origin: top left;
+    width: calc(100% / var(--app-scale));
+  }
 }
 
 #app {

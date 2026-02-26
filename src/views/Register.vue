@@ -1,5 +1,5 @@
 <template>
-  <div class="auth-container">
+  <div class="auth-container auth-scaled">
     <div class="auth-card">
       <!-- Header -->
       <div class="auth-header">
@@ -17,48 +17,25 @@
         <h2 class="main-title">
           <i class="fa fa-user-plus"></i> Rejoignez NovaHire
         </h2>
-        <p class="subtitle">Choisissez votre type de compte</p>
+        <p class="subtitle">Inscription Entreprise (administrateur de plateforme)</p>
 
-        <!-- Role Cards -->
+        <!-- Company Card -->
         <div class="role-cards-container">
-          <!-- Candidate Card -->
-          <router-link to="/inscription/candidat" class="role-card candidate-card">
-            <div class="card-icon">
-              <i class="fa fa-user-circle"></i>
-            </div>
-            <h3 class="card-title">Pour les Candidats</h3>
-            <p class="card-description">
-              Créez votre profil et explorez les offres d'emploi
-            </p>
-            <ul class="card-features">
-              <li><i class="fa fa-check"></i> Rechercher des offres</li>
-              <li><i class="fa fa-check"></i> Postuler en 1 clic</li>
-              <li><i class="fa fa-check"></i> Gérer vos candidatures</li>
-            </ul>
-            <span class="cta-text">S'inscrire comme Candidat <i class="fa fa-arrow-right"></i></span>
-          </router-link>
-
-          <!-- Company Card -->
           <router-link to="/inscription/entreprise" class="role-card company-card">
             <div class="card-icon">
               <i class="fa fa-building"></i>
             </div>
-            <h3 class="card-title">Pour les Entreprises</h3>
+            <h3 class="card-title">Pour les Entreprises (Admin)</h3>
             <p class="card-description">
-              Publiez vos offres et gérez vos recrutements
+              Créez le compte administrateur de la plateforme entreprise
             </p>
             <ul class="card-features">
-              <li><i class="fa fa-check"></i> Publier des offres</li>
-              <li><i class="fa fa-check"></i> Gérer l'équipe RH</li>
-              <li><i class="fa fa-check"></i> Analyser les candidatures</li>
+              <li><i class="fa fa-check"></i> Configurer l'entreprise</li>
+              <li><i class="fa fa-check"></i> Gérer les recruteurs</li>
+              <li><i class="fa fa-check"></i> Piloter les recrutements</li>
             </ul>
             <span class="cta-text">S'inscrire comme Entreprise <i class="fa fa-arrow-right"></i></span>
           </router-link>
-        </div>
-
-        <!-- Or Divider -->
-        <div class="or-divider">
-          <span>ou</span>
         </div>
 
         <!-- Login Link -->
@@ -74,7 +51,7 @@
 </template>
 
 <script>
-import logoUrl from '@/assets/Logo_NovaHire.jpeg'
+import logoUrl from '@/assets/Logo_NovaHire.png'
 
 export default {
   name: 'Register',
@@ -105,7 +82,12 @@ export default {
   padding: 50px;
   max-width: 650px;
   width: 100%;
+  box-sizing: border-box;
   animation: slideUp 0.5s ease-out;
+}
+
+.auth-container.auth-scaled {
+  overflow-x: hidden;
 }
 
 @keyframes slideUp {
@@ -125,7 +107,7 @@ export default {
 }
 
 .logo {
-  height: 140px;
+  height: 80px;
   margin-bottom: 18px;
   object-fit: contain;
   filter: drop-shadow(0 4px 8px rgba(247, 201, 2, 0.2));
@@ -190,14 +172,15 @@ export default {
 }
 
 .role-cards-container {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 25px;
+  display: flex;
+  justify-content: center;
   margin-bottom: 30px;
 }
 
 .role-card {
   display: block;
+  width: 100%;
+  max-width: 420px;
   padding: 30px;
   border: 2px solid #E0E0E0;
   border-radius: 12px;
@@ -221,10 +204,6 @@ export default {
   transition: opacity 0.3s ease;
 }
 
-.candidate-card::before {
-  background: linear-gradient(90deg, #F7C902, #D4A50E);
-}
-
 .company-card::before {
   background: linear-gradient(90deg, #0D1821, #2C3E50);
 }
@@ -239,10 +218,6 @@ export default {
   opacity: 1;
 }
 
-.candidate-card:hover {
-  background: linear-gradient(135deg, rgba(247, 201, 2, 0.05) 0%, rgba(247, 201, 2, 0.02) 100%);
-}
-
 .company-card:hover {
   background: linear-gradient(135deg, rgba(13, 24, 33, 0.05) 0%, rgba(13, 24, 33, 0.02) 100%);
 }
@@ -252,10 +227,6 @@ export default {
   margin-bottom: 15px;
   display: flex;
   justify-content: center;
-}
-
-.candidate-card .card-icon {
-  color: #F7C902;
 }
 
 .company-card .card-icon {
@@ -292,10 +263,6 @@ export default {
   gap: 8px;
 }
 
-.candidate-card .card-features i {
-  color: #F7C902;
-}
-
 .company-card .card-features i {
   color: #0D1821;
 }
@@ -312,39 +279,9 @@ export default {
   text-decoration: none;
 }
 
-.candidate-card:hover .cta-text {
-  background: rgba(247, 201, 2, 0.15);
-  color: #F7C902;
-}
-
 .company-card:hover .cta-text {
   background: rgba(13, 24, 33, 0.15);
   color: #0D1821;
-}
-
-.or-divider {
-  position: relative;
-  margin: 30px 0;
-  text-align: center;
-}
-
-.or-divider::before {
-  content: '';
-  position: absolute;
-  top: 50%;
-  left: 0;
-  right: 0;
-  height: 1px;
-  background: #E0E0E0;
-}
-
-.or-divider span {
-  background: #FFFFFF;
-  color: #999;
-  padding: 0 12px;
-  font-size: 13px;
-  font-weight: 500;
-  position: relative;
 }
 
 .login-section {

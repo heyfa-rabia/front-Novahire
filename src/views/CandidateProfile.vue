@@ -1,22 +1,6 @@
 <template>
   <div class="dashboard-layout">
-    <aside class="sidebar">
-      <div class="sidebar-header">
-        <img src="@/assets/Logo_NovaHire.jpeg" alt="NovaHire" class="sidebar-logo" />
-        <div class="sidebar-brand"><span class="brand-name">NovaHire</span><span class="brand-role">Espace Recruteur</span></div>
-      </div>
-      <nav class="sidebar-nav">
-        <router-link to="/dashboard" class="nav-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>Tableau de bord</router-link>
-        <router-link to="/offres" class="nav-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>Offres d'emploi</router-link>
-        <router-link to="/candidatures" class="nav-item active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/></svg>Candidatures</router-link>
-        <router-link to="/rapports" class="nav-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>Rapports & Export</router-link>
-      </nav>
-      <div class="sidebar-footer">
-        <div class="user-avatar-sm">AB</div>
-        <div class="user-details"><span class="user-name">Ahmed Ben Ali</span><span class="user-company">TechCorp Tunisia</span></div>
-        <button class="logout-btn" @click="$router.push('/connexion')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg></button>
-      </div>
-    </aside>
+    <Sidebar active-item="candidatures" />
 
     <main class="main-content">
       <header class="topbar">
@@ -59,12 +43,12 @@
                   <h2 class="cand-fullname">Mohamed Karim Ben Salah</h2>
                   <p class="cand-title-role">Développeur Vue.js Senior</p>
                   <div class="contact-row">
-                    <span>📧 m.karim@email.com</span>
-                    <span>📱 +216 55 123 456</span>
+                    <span class="contact-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v16H4z"/><polyline points="22,6 12,13 2,6"/></svg>m.karim@email.com</span>
+                    <span class="contact-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>+216 55 123 456</span>
                   </div>
                   <div class="contact-row">
-                    <span>📍 Tunis, Tunisie</span>
-                    <a href="#" class="linkedin-link">🔗 LinkedIn</a>
+                    <span class="contact-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>Tunis, Tunisie</span>
+                    <a href="#" class="linkedin-link contact-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>LinkedIn</a>
                   </div>
                 </div>
               </div>
@@ -84,7 +68,7 @@
             <!-- IA Score Block -->
             <div class="ia-block">
               <div class="ia-header">
-                <span class="ia-label">🤖 Score IA NovaHire</span>
+                <span class="ia-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="10" rx="2"/><circle cx="9" cy="16" r="1"/><circle cx="15" cy="16" r="1"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Score IA NovaHire</span>
                 <span class="ia-chip">Analysé</span>
               </div>
               <div class="ia-score-display">
@@ -117,14 +101,14 @@
                 </div>
               </div>
               <div class="ia-summary-box">
-                <div class="ia-summary-title">📝 Résumé IA de l'expérience</div>
+                <div class="ia-summary-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>Résumé IA de l'expérience</div>
                 <p class="ia-summary-text">{{ candidate.aiSummary }}</p>
               </div>
             </div>
 
             <!-- Notes recruteur -->
             <div class="card">
-              <h4 class="card-title">📌 Notes recruteur</h4>
+              <h4 class="card-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 17v5"/><path d="M5 8l7-6 7 6v6l-7 4-7-4z"/></svg>Notes recruteur</h4>
               <textarea v-model="recruiterNotes" class="notes-area" placeholder="Ajoutez vos notes privées sur ce candidat..." rows="4"></textarea>
               <button class="save-notes-btn" @click="saveNotes">Sauvegarder</button>
             </div>
@@ -162,7 +146,7 @@
                   Formation
                 </h4>
                 <div class="edu-item" v-for="edu in candidate.education" :key="edu.id">
-                  <div class="edu-icon">🎓</div>
+                  <div class="edu-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10l-10 5L2 10l10-5 10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg></div>
                   <div>
                     <div class="edu-degree">{{ edu.degree }}</div>
                     <div class="edu-school">{{ edu.school }}</div>
@@ -220,8 +204,13 @@
 </template>
 
 <script>
+import Sidebar from '@/components/Sidebar.vue'
+
 export default {
   name: 'CandidateProfile',
+  components: {
+    Sidebar
+  },
   data() {
     return {
       currentStage: 'analyzed',
@@ -230,9 +219,9 @@ export default {
       showToast: false,
       toastMsg: '',
       tabs: [
-        { id: 'cv', label: '📄 CV extrait (IA)' },
-        { id: 'lettre', label: '✉️ Lettre de motivation' },
-        { id: 'timeline', label: '🕐 Historique' },
+        { id: 'cv', label: 'CV extrait (IA)' },
+        { id: 'lettre', label: 'Lettre de motivation' },
+        { id: 'timeline', label: 'Historique' },
       ],
       criteria: [
         { name: 'Pertinence des compétences', score: 95 },
@@ -278,17 +267,17 @@ Mohamed Karim Ben Salah`
     }
   },
   methods: {
-    saveNotes() { this.toast('📌 Notes sauvegardées') },
-    downloadCV() { this.toast('⬇️ Téléchargement du CV...') },
+    saveNotes() { this.toast('Notes sauvegardées.') },
+    downloadCV() { this.toast('Téléchargement du CV en cours...') },
     rejectCandidate() {
       if (confirm('Confirmer le refus de ce candidat ?')) {
         this.currentStage = 'rejected'
-        this.toast('❌ Candidat refusé')
+        this.toast('Candidat refusé.')
       }
     },
     scheduleInterview() {
       this.currentStage = 'interview'
-      this.toast('📅 Entretien planifié avec succès !')
+      this.toast('Entretien planifié avec succès.')
     },
     toast(msg) {
       this.toastMsg = msg
@@ -302,24 +291,6 @@ Mohamed Karim Ben Salah`
 <style scoped>
 * { box-sizing: border-box; margin: 0; padding: 0; }
 .dashboard-layout { display: flex; min-height: 100vh; background: #F4F6FA; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
-
-.sidebar { width: 250px; background: #0D1821; display: flex; flex-direction: column; position: fixed; top: 0; left: 0; bottom: 0; z-index: 100; overflow: hidden; }
-.sidebar-header { display: flex; align-items: center; gap: 10px; padding: 20px 14px; border-bottom: 1px solid rgba(255,255,255,.07); }
-.sidebar-logo { width: 36px; height: 36px; border-radius: 8px; object-fit: cover; flex-shrink: 0; }
-.sidebar-brand { flex: 1; }
-.brand-name { display: block; color: #F7C902; font-weight: 700; font-size: 16px; }
-.brand-role { display: block; color: rgba(255,255,255,.4); font-size: 10px; }
-.sidebar-nav { flex: 1; padding: 12px 8px; display: flex; flex-direction: column; gap: 2px; }
-.nav-item { display: flex; align-items: center; gap: 12px; padding: 11px 12px; border-radius: 9px; color: rgba(255,255,255,.5); text-decoration: none; font-size: 13px; font-weight: 500; transition: all .2s; white-space: nowrap; }
-.nav-item svg { width: 18px; height: 18px; flex-shrink: 0; }
-.nav-item:hover, .nav-item.active { background: rgba(247,201,2,.12); color: #F7C902; }
-.sidebar-footer { padding: 14px; border-top: 1px solid rgba(255,255,255,.07); display: flex; align-items: center; gap: 10px; }
-.user-avatar-sm { width: 34px; height: 34px; border-radius: 50%; background: linear-gradient(135deg,#F7C902,#D4A50E); display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 12px; color: #0D1821; flex-shrink: 0; }
-.user-details { flex: 1; overflow: hidden; }
-.user-name { display: block; color: white; font-size: 12px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.user-company { display: block; color: rgba(255,255,255,.35); font-size: 10px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.logout-btn { background: none; border: none; color: rgba(255,255,255,.35); cursor: pointer; }
-.logout-btn svg { width: 16px; height: 16px; }
 
 .main-content { margin-left: 250px; flex: 1; display: flex; flex-direction: column; }
 .topbar { background: white; padding: 14px 28px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #EBEBEB; position: sticky; top: 0; z-index: 50; flex-wrap: wrap; gap: 12px; }
@@ -353,6 +324,8 @@ Mohamed Karim Ben Salah`
 .cand-title-role { font-size: 12px; color: #6C63FF; font-weight: 600; margin: 3px 0 8px; }
 .contact-row { display: flex; flex-direction: column; gap: 3px; }
 .contact-row span, .contact-row a { font-size: 11px; color: #666; }
+.contact-item { display: inline-flex; align-items: center; gap: 5px; }
+.contact-item svg { width: 12px; height: 12px; flex-shrink: 0; }
 .linkedin-link { color: #0D1821; font-weight: 600; text-decoration: none; }
 .stage-select-row { display: flex; align-items: center; gap: 10px; padding-top: 12px; border-top: 1px solid #F4F6FA; }
 .stage-select-row label { font-size: 11px; font-weight: 700; color: #95A5A6; white-space: nowrap; }
@@ -361,6 +334,7 @@ Mohamed Karim Ben Salah`
 .ia-block { background: white; border-radius: 14px; padding: 20px; box-shadow: 0 2px 10px rgba(0,0,0,.05); }
 .ia-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
 .ia-label { font-size: 14px; font-weight: 700; color: #0D1821; }
+.ia-label svg { width: 16px; height: 16px; margin-right: 6px; vertical-align: -3px; color: #6C63FF; }
 .ia-chip { background: linear-gradient(135deg,#6C63FF,#4A47A3); color: white; font-size: 10px; font-weight: 700; padding: 3px 10px; border-radius: 20px; }
 .ia-score-display { display: flex; align-items: center; gap: 20px; margin-bottom: 16px; }
 .big-score-ring { position: relative; flex-shrink: 0; }
@@ -379,10 +353,12 @@ Mohamed Karim Ben Salah`
 .criterion-fill.low { background: #e74c3c; }
 .ia-summary-box { background: #F9F9FF; border-radius: 8px; padding: 12px; border-left: 3px solid #6C63FF; }
 .ia-summary-title { font-size: 11px; font-weight: 700; color: #4A47A3; margin-bottom: 6px; }
+.ia-summary-title svg { width: 12px; height: 12px; margin-right: 4px; vertical-align: -2px; }
 .ia-summary-text { font-size: 12px; color: #444; line-height: 1.6; }
 
 .card { background: white; border-radius: 14px; padding: 20px; box-shadow: 0 2px 10px rgba(0,0,0,.05); }
 .card-title { font-size: 14px; font-weight: 700; color: #0D1821; margin-bottom: 12px; }
+.card-title svg { width: 14px; height: 14px; margin-right: 6px; vertical-align: -2px; color: #F7C902; }
 .notes-area { width: 100%; border: 1px solid #E0E0E0; border-radius: 8px; padding: 10px; font-size: 12px; font-family: inherit; color: #0D1821; resize: vertical; outline: none; }
 .notes-area:focus { border-color: #F7C902; }
 .save-notes-btn { margin-top: 10px; background: none; border: 1px solid #F7C902; border-radius: 6px; padding: 6px 14px; font-size: 12px; font-weight: 600; color: #0D1821; cursor: pointer; }
@@ -410,7 +386,7 @@ Mohamed Karim Ben Salah`
 
 .edu-item { display: flex; gap: 12px; padding: 8px 0; border-bottom: 1px solid #F4F6FA; }
 .edu-item:last-child { border-bottom: none; }
-.edu-icon { font-size: 22px; }
+.edu-icon svg { width: 20px; height: 20px; color: #6C63FF; }
 .edu-degree { font-size: 13px; font-weight: 700; color: #0D1821; }
 .edu-school { font-size: 12px; color: #666; margin-top: 2px; }
 .edu-year { font-size: 11px; color: #95A5A6; }

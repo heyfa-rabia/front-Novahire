@@ -1,24 +1,13 @@
 <template>
   <div class="dashboard-layout">
-    <aside class="sidebar">
-      <div class="sidebar-header">
-        <img src="@/assets/Logo_NovaHire.jpeg" alt="NovaHire" class="sidebar-logo" />
-        <div class="sidebar-brand"><span class="brand-name">NovaHire</span><span class="brand-role">Espace Recruteur</span></div>
-      </div>
-      <nav class="sidebar-nav">
-        <router-link to="/dashboard" class="nav-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>Tableau de bord</router-link>
-        <router-link to="/offres" class="nav-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>Offres d'emploi</router-link>
-        <router-link to="/candidatures" class="nav-item active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>Candidatures</router-link>
-        <router-link to="/rapports" class="nav-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>Rapports & Export</router-link>
-      </nav>
-      <div class="sidebar-footer">
-        <div class="user-avatar-sm">AB</div>
-        <div class="user-details"><span class="user-name">Ahmed Ben Ali</span><span class="user-company">TechCorp Tunisia</span></div>
-        <button class="logout-btn" @click="$router.push('/connexion')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg></button>
-      </div>
-    </aside>
+    <Sidebar
+      active-item="candidatures"
+      :collapsible="true"
+      :collapsed="sidebarCollapsed"
+      @toggle-collapse="sidebarCollapsed = !sidebarCollapsed"
+    />
 
-    <main class="main-content">
+    <main class="main-content" :class="{ collapsed: sidebarCollapsed }">
       <header class="topbar">
         <div>
           <h1 class="page-title">Pipeline des candidatures</h1>
@@ -40,7 +29,8 @@
             </button>
           </div>
           <button class="btn-ia" @click="runAIAnalysis">
-            <span>🤖</span> Analyser tous les CV (IA)
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="10" rx="2"/><circle cx="9" cy="16" r="1"/><circle cx="15" cy="16" r="1"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+            Analyser tous les CV (IA)
           </button>
         </div>
       </header>
@@ -142,7 +132,7 @@
       <!-- AI Analysis modal -->
       <div class="modal-overlay" v-if="showAIModal" @click="showAIModal = false">
         <div class="modal-box" @click.stop>
-          <h3>🤖 Analyse IA en cours...</h3>
+          <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="10" rx="2"/><circle cx="9" cy="16" r="1"/><circle cx="15" cy="16" r="1"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Analyse IA en cours...</h3>
           <p>Extraction et notation de {{ totalCandidates }} CV</p>
           <div class="progress-bar"><div class="progress-fill" :style="{ width: aiProgress + '%' }"></div></div>
           <span class="progress-text">{{ aiProgress }}%</span>
@@ -154,10 +144,16 @@
 </template>
 
 <script>
+import Sidebar from '@/components/Sidebar.vue'
+
 export default {
   name: 'Candidatures',
+  components: {
+    Sidebar
+  },
   data() {
     return {
+      sidebarCollapsed: false,
       viewMode: 'kanban',
       selectedOffer: 'Développeur Vue.js Senior',
       showAIModal: false,
@@ -258,25 +254,8 @@ export default {
 * { box-sizing: border-box; margin: 0; padding: 0; }
 .dashboard-layout { display: flex; min-height: 100vh; background: #F4F6FA; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
 
-.sidebar { width: 250px; background: #0D1821; display: flex; flex-direction: column; position: fixed; top: 0; left: 0; bottom: 0; z-index: 100; overflow: hidden; }
-.sidebar-header { display: flex; align-items: center; gap: 10px; padding: 20px 14px; border-bottom: 1px solid rgba(255,255,255,.07); }
-.sidebar-logo { width: 36px; height: 36px; border-radius: 8px; object-fit: cover; flex-shrink: 0; }
-.sidebar-brand { flex: 1; }
-.brand-name { display: block; color: #F7C902; font-weight: 700; font-size: 16px; }
-.brand-role { display: block; color: rgba(255,255,255,.4); font-size: 10px; }
-.sidebar-nav { flex: 1; padding: 12px 8px; display: flex; flex-direction: column; gap: 2px; }
-.nav-item { display: flex; align-items: center; gap: 12px; padding: 11px 12px; border-radius: 9px; color: rgba(255,255,255,.5); text-decoration: none; font-size: 13px; font-weight: 500; transition: all .2s; white-space: nowrap; }
-.nav-item svg { width: 18px; height: 18px; flex-shrink: 0; }
-.nav-item:hover, .nav-item.active { background: rgba(247,201,2,.12); color: #F7C902; }
-.sidebar-footer { padding: 14px; border-top: 1px solid rgba(255,255,255,.07); display: flex; align-items: center; gap: 10px; }
-.user-avatar-sm { width: 34px; height: 34px; border-radius: 50%; background: linear-gradient(135deg,#F7C902,#D4A50E); display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 12px; color: #0D1821; flex-shrink: 0; }
-.user-details { flex: 1; overflow: hidden; }
-.user-name { display: block; color: white; font-size: 12px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.user-company { display: block; color: rgba(255,255,255,.35); font-size: 10px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.logout-btn { background: none; border: none; color: rgba(255,255,255,.35); cursor: pointer; }
-.logout-btn svg { width: 16px; height: 16px; }
-
-.main-content { margin-left: 250px; flex: 1; display: flex; flex-direction: column; overflow-x: auto; }
+.main-content { margin-left: 250px; flex: 1; display: flex; flex-direction: column; overflow-x: auto; transition: margin-left .3s ease; }
+.main-content.collapsed { margin-left: 96px; }
 .topbar { background: white; padding: 16px 28px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #EBEBEB; position: sticky; top: 0; z-index: 50; flex-wrap: wrap; gap: 12px; }
 .page-title { font-size: 20px; font-weight: 700; color: #0D1821; }
 .page-subtitle { font-size: 12px; color: #95A5A6; margin-top: 2px; }
@@ -287,6 +266,7 @@ export default {
 .view-toggle button.active { background: #F7C902; color: #0D1821; }
 .view-toggle button svg { width: 16px; height: 16px; display: block; }
 .btn-ia { display: flex; align-items: center; gap: 7px; background: linear-gradient(135deg,#6C63FF,#4A47A3); color: white; border: none; border-radius: 8px; padding: 9px 16px; font-size: 13px; font-weight: 700; cursor: pointer; transition: all .2s; }
+.btn-ia svg { width: 14px; height: 14px; }
 .btn-ia:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(108,99,255,.35); }
 
 .page-body { padding: 24px 28px 40px; min-width: 0; }
@@ -358,7 +338,8 @@ export default {
 /* Modal */
 .modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,.5); display: flex; align-items: center; justify-content: center; z-index: 500; }
 .modal-box { background: white; border-radius: 16px; padding: 32px; text-align: center; min-width: 320px; }
-.modal-box h3 { font-size: 18px; font-weight: 700; color: #0D1821; margin-bottom: 8px; }
+.modal-box h3 { font-size: 18px; font-weight: 700; color: #0D1821; margin-bottom: 8px; display: flex; align-items: center; justify-content: center; gap: 8px; }
+.modal-box h3 svg { width: 18px; height: 18px; color: #6C63FF; }
 .modal-box p { font-size: 13px; color: #95A5A6; margin-bottom: 24px; }
 .progress-bar { width: 100%; height: 8px; background: #F4F6FA; border-radius: 4px; overflow: hidden; }
 .progress-fill { height: 100%; background: linear-gradient(90deg,#6C63FF,#F7C902); border-radius: 4px; transition: width .3s; }

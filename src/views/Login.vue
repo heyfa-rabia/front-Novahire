@@ -1,6 +1,6 @@
 <template>
   <!-- Conteneur principal de la page de connexion avec sélection de rôle -->
-  <div class="auth-container">
+  <div class="auth-container auth-scaled">
     <!-- Carte d'authentification -->
     <div class="auth-card">
       <!-- Header avec logo -->
@@ -13,8 +13,8 @@
       <div v-if="!selectedRole" class="role-selection">
         <h2 class="selection-title">Connectez-vous en tant que</h2>
         <div class="role-options">
-          <div class="role-card" @click="selectedRole = 'candidate'">
-            <div class="role-icon candidate-icon">
+          <div class="role-card" @click="selectedRole = 'recruiter'">
+            <div class="role-icon recruiter-icon">
               <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
                 <path d="M15 20v-1a3 3 0 0 0-3-3H7a3 3 0 0 0-3 3v1" />
                 <circle cx="9.5" cy="7" r="3" />
@@ -22,8 +22,8 @@
                 <line x1="18" y1="9.5" x2="18" y2="12.5" />
               </svg>
             </div>
-            <h3>Candidat</h3>
-            <p>Explorez les offres d'emploi</p>
+            <h3>Recruteur</h3>
+            <p>Gérez les offres et les candidatures</p>
           </div>
           <div class="role-card" @click="selectedRole = 'company'">
             <div class="role-icon company-icon">
@@ -46,7 +46,7 @@
         </button>
 
         <h2 class="form-title">
-          Connexion {{ selectedRole === 'candidate' ? 'Candidat' : 'Entreprise' }}
+          Connexion {{ selectedRole === 'recruiter' ? 'Recruteur' : 'Entreprise' }}
         </h2>
 
         <!-- Message de succès -->
@@ -119,7 +119,7 @@
 </template>
 
 <script>
-import logoUrl from '@/assets/Logo_NovaHire.jpeg'
+import logoUrl from '@/assets/Logo_NovaHire.png'
 
 export default {
   name: 'Login',
@@ -185,7 +185,12 @@ export default {
   padding: 50px;
   max-width: 500px;
   width: 100%;
+  box-sizing: border-box;
   animation: slideUp 0.5s ease-out;
+}
+
+.auth-container.auth-scaled {
+  overflow-x: hidden;
 }
 
 @keyframes slideUp {
@@ -205,7 +210,7 @@ export default {
 }
 
 .logo {
-  height: 140px;
+  height: 80px;
   margin-bottom: 18px;
   object-fit: contain;
   filter: drop-shadow(0 4px 8px rgba(247, 201, 2, 0.2));
@@ -285,7 +290,7 @@ export default {
   stroke-linejoin: round;
 }
 
-.candidate-icon {
+.recruiter-icon {
   color: #F7C902;
 }
 

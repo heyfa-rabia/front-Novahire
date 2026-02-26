@@ -1,24 +1,13 @@
 <template>
   <div class="dashboard-layout">
-    <aside class="sidebar">
-      <div class="sidebar-header">
-        <img src="@/assets/Logo_NovaHire.jpeg" alt="NovaHire" class="sidebar-logo" />
-        <div class="sidebar-brand"><span class="brand-name">NovaHire</span><span class="brand-role">Espace Recruteur</span></div>
-      </div>
-      <nav class="sidebar-nav">
-        <router-link to="/dashboard" class="nav-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>Tableau de bord</router-link>
-        <router-link to="/offres" class="nav-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>Offres d'emploi</router-link>
-        <router-link to="/candidatures" class="nav-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>Candidatures</router-link>
-        <router-link to="/rapports" class="nav-item active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>Rapports & Export</router-link>
-      </nav>
-      <div class="sidebar-footer">
-        <div class="user-avatar-sm">AB</div>
-        <div class="user-details"><span class="user-name">Ahmed Ben Ali</span><span class="user-company">TechCorp Tunisia</span></div>
-        <button class="logout-btn" @click="$router.push('/connexion')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg></button>
-      </div>
-    </aside>
+    <Sidebar
+      active-item="rapports"
+      :collapsible="true"
+      :collapsed="sidebarCollapsed"
+      @toggle-collapse="sidebarCollapsed = !sidebarCollapsed"
+    />
 
-    <main class="main-content">
+    <main class="main-content" :class="{ collapsed: sidebarCollapsed }">
       <header class="topbar">
         <div>
           <h1 class="page-title">Rapports & Export</h1>
@@ -124,11 +113,11 @@
           <!-- IA Insights -->
           <div class="report-card wide">
             <div class="report-head">
-              <h3>🤖 Insights IA du mois</h3>
+              <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="10" rx="2"/><circle cx="9" cy="16" r="1"/><circle cx="15" cy="16" r="1"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Insights IA du mois</h3>
             </div>
             <div class="insights-grid">
               <div class="insight-item" v-for="insight in insights" :key="insight.title">
-                <div class="insight-icon">{{ insight.emoji }}</div>
+                <div class="insight-icon" v-html="insight.icon"></div>
                 <div class="insight-content">
                   <div class="insight-title">{{ insight.title }}</div>
                   <div class="insight-value">{{ insight.value }}</div>
@@ -170,10 +159,16 @@
 </template>
 
 <script>
+import Sidebar from '@/components/Sidebar.vue'
+
 export default {
   name: 'Rapports',
+  components: {
+    Sidebar
+  },
   data() {
     return {
+      sidebarCollapsed: false,
       selectedOffer: '',
       dateFrom: '2026-02-01',
       dateTo: '2026-02-22',
@@ -207,10 +202,10 @@ export default {
         { title: 'Chef de projet IT', count: 15 },
       ],
       insights: [
-        { emoji: '🎯', title: 'Compétence la plus demandée', value: 'Vue.js / TypeScript', desc: 'Présente dans 78% des profils analysés' },
-        { emoji: '⚡', title: 'Pic de candidatures', value: 'Lundi 09h-11h', desc: 'Meilleur moment pour publier vos offres' },
-        { emoji: '🏆', title: 'Offre la plus attractive', value: 'Stage PFE – IA', desc: '62 candidatures en 18 jours' },
-        { emoji: '📊', title: 'Taux de conversion IA', value: '39% recommandés', desc: 'Des candidats ont passé le seuil IA (75%)' },
+        { icon: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#D4A50E" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>', title: 'Compétence la plus demandée', value: 'Vue.js / TypeScript', desc: 'Présente dans 78% des profils analysés' },
+        { icon: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6C63FF" stroke-width="2"><polyline points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>', title: 'Pic de candidatures', value: 'Lundi 09h-11h', desc: 'Meilleur moment pour publier vos offres' },
+        { icon: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#27AE60" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>', title: 'Offre la plus attractive', value: 'Stage PFE – IA', desc: '62 candidatures en 18 jours' },
+        { icon: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2980B9" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>', title: 'Taux de conversion IA', value: '39% recommandés', desc: 'Des candidats ont passé le seuil IA (75%)' },
       ],
       exportOptions: [
         { format: 'Excel (.xlsx)', desc: 'Liste complète avec scores IA, compétences et statuts', bg: '#E8F5E9', color: '#27AE60', icon: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#27AE60" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18"/></svg>' },
@@ -225,7 +220,7 @@ export default {
   },
   methods: {
     exportData(format) {
-      this.toastMsg = `⬇️ Export ${format} en cours...`
+      this.toastMsg = `Export ${format} en cours...`
       this.showToast = true
       setTimeout(() => { this.showToast = false }, 2500)
     }
@@ -237,25 +232,8 @@ export default {
 * { box-sizing: border-box; margin: 0; padding: 0; }
 .dashboard-layout { display: flex; min-height: 100vh; background: #F4F6FA; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
 
-.sidebar { width: 250px; background: #0D1821; display: flex; flex-direction: column; position: fixed; top: 0; left: 0; bottom: 0; z-index: 100; overflow: hidden; }
-.sidebar-header { display: flex; align-items: center; gap: 10px; padding: 20px 14px; border-bottom: 1px solid rgba(255,255,255,.07); }
-.sidebar-logo { width: 36px; height: 36px; border-radius: 8px; object-fit: cover; flex-shrink: 0; }
-.sidebar-brand { flex: 1; }
-.brand-name { display: block; color: #F7C902; font-weight: 700; font-size: 16px; }
-.brand-role { display: block; color: rgba(255,255,255,.4); font-size: 10px; }
-.sidebar-nav { flex: 1; padding: 12px 8px; display: flex; flex-direction: column; gap: 2px; }
-.nav-item { display: flex; align-items: center; gap: 12px; padding: 11px 12px; border-radius: 9px; color: rgba(255,255,255,.5); text-decoration: none; font-size: 13px; font-weight: 500; transition: all .2s; white-space: nowrap; }
-.nav-item svg { width: 18px; height: 18px; flex-shrink: 0; }
-.nav-item:hover, .nav-item.active { background: rgba(247,201,2,.12); color: #F7C902; }
-.sidebar-footer { padding: 14px; border-top: 1px solid rgba(255,255,255,.07); display: flex; align-items: center; gap: 10px; }
-.user-avatar-sm { width: 34px; height: 34px; border-radius: 50%; background: linear-gradient(135deg,#F7C902,#D4A50E); display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 12px; color: #0D1821; flex-shrink: 0; }
-.user-details { flex: 1; overflow: hidden; }
-.user-name { display: block; color: white; font-size: 12px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.user-company { display: block; color: rgba(255,255,255,.35); font-size: 10px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.logout-btn { background: none; border: none; color: rgba(255,255,255,.35); cursor: pointer; }
-.logout-btn svg { width: 16px; height: 16px; }
-
-.main-content { margin-left: 250px; flex: 1; display: flex; flex-direction: column; }
+.main-content { margin-left: 250px; flex: 1; display: flex; flex-direction: column; transition: margin-left .3s ease; }
+.main-content.collapsed { margin-left: 96px; }
 .topbar { background: white; padding: 16px 28px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #EBEBEB; position: sticky; top: 0; z-index: 50; flex-wrap: wrap; gap: 12px; }
 .page-title { font-size: 20px; font-weight: 700; color: #0D1821; }
 .page-subtitle { font-size: 12px; color: #95A5A6; margin-top: 2px; }
@@ -276,7 +254,8 @@ export default {
 .report-card { background: white; border-radius: 12px; padding: 22px; box-shadow: 0 2px 10px rgba(0,0,0,.05); }
 .report-card.wide { grid-column: 1 / -1; }
 .report-head { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 20px; flex-wrap: wrap; gap: 8px; }
-.report-head h3 { font-size: 15px; font-weight: 700; color: #0D1821; }
+.report-head h3 { font-size: 15px; font-weight: 700; color: #0D1821; display: flex; align-items: center; gap: 8px; }
+.report-head h3 svg { width: 16px; height: 16px; color: #6C63FF; }
 .export-desc { font-size: 12px; color: #95A5A6; margin-top: 4px; }
 
 .legend { display: flex; gap: 12px; flex-wrap: wrap; }
@@ -323,7 +302,7 @@ export default {
 
 .insights-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 16px; }
 .insight-item { background: #F9FAFB; border-radius: 10px; padding: 16px; }
-.insight-icon { font-size: 24px; margin-bottom: 10px; }
+.insight-icon { width: 28px; height: 28px; margin-bottom: 10px; display: flex; align-items: center; justify-content: center; }
 .insight-title { font-size: 11px; font-weight: 700; color: #95A5A6; text-transform: uppercase; letter-spacing: .4px; margin-bottom: 6px; }
 .insight-value { font-size: 15px; font-weight: 800; color: #0D1821; margin-bottom: 4px; }
 .insight-desc { font-size: 11px; color: #95A5A6; line-height: 1.4; }

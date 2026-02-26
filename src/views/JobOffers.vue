@@ -1,45 +1,13 @@
 <template>
   <div class="dashboard-layout">
-    <!-- Sidebar identique -->
-    <aside class="sidebar">
-      <div class="sidebar-header">
-        <img src="@/assets/Logo_NovaHire.jpeg" alt="NovaHire" class="sidebar-logo" />
-        <div class="sidebar-brand">
-          <span class="brand-name">NovaHire</span>
-          <span class="brand-role">Espace Recruteur</span>
-        </div>
-      </div>
-      <nav class="sidebar-nav">
-        <router-link to="/dashboard" class="nav-item">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
-          Tableau de bord
-        </router-link>
-        <router-link to="/offres" class="nav-item active">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
-          Offres d'emploi
-        </router-link>
-        <router-link to="/candidatures" class="nav-item">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-          Candidatures
-        </router-link>
-        <router-link to="/rapports" class="nav-item">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
-          Rapports & Export
-        </router-link>
-      </nav>
-      <div class="sidebar-footer">
-        <div class="user-avatar-sm">AB</div>
-        <div class="user-details">
-          <span class="user-name">Ahmed Ben Ali</span>
-          <span class="user-company">TechCorp Tunisia</span>
-        </div>
-        <button class="logout-btn" @click="$router.push('/connexion')">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
-        </button>
-      </div>
-    </aside>
+    <Sidebar
+      active-item="offres"
+      :collapsible="true"
+      :collapsed="sidebarCollapsed"
+      @toggle-collapse="sidebarCollapsed = !sidebarCollapsed"
+    />
 
-    <main class="main-content">
+    <main class="main-content" :class="{ collapsed: sidebarCollapsed }">
       <header class="topbar">
         <div>
           <h1 class="page-title">Offres d'emploi</h1>
@@ -125,7 +93,7 @@
                     <button class="action-btn" title="Voir les candidatures" @click="$router.push('/candidatures')">
                       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
                     </button>
-                    <button class="action-btn" title="Copier le lien public">
+                    <button class="action-btn" title="Copier le lien public" @click="copyLink(offer)">
                       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
                     </button>
                     <button class="action-btn" title="Modifier">
@@ -152,8 +120,14 @@
             </div>
             <h3 class="offer-card-title">{{ offer.title }}</h3>
             <div class="offer-card-meta">
-              <span>📍 {{ offer.location }}</span>
-              <span>🗓 {{ offer.date }}</span>
+              <span class="meta-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                {{ offer.location }}
+              </span>
+              <span class="meta-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                {{ offer.date }}
+              </span>
             </div>
             <div class="offer-card-tags">
               <span class="type-chip">{{ offer.type }}</span>
@@ -172,17 +146,23 @@
         </div>
 
         <!-- Toast -->
-        <div class="toast" v-if="showToast">✅ Lien copié dans le presse-papiers !</div>
+        <div class="toast" v-if="showToast">Lien copié dans le presse-papiers.</div>
       </div>
     </main>
   </div>
 </template>
 
 <script>
+import Sidebar from '@/components/Sidebar.vue'
+
 export default {
   name: 'JobOffers',
+  components: {
+    Sidebar
+  },
   data() {
     return {
+      sidebarCollapsed: false,
       search: '',
       filterStatus: '',
       filterType: '',
@@ -209,13 +189,66 @@ export default {
     }
   },
   methods: {
+    createShareToken() {
+      if (window.crypto && typeof window.crypto.randomUUID === 'function') {
+        return window.crypto.randomUUID().replace(/-/g, '')
+      }
+      return `${Date.now()}${Math.random().toString(16).slice(2)}`
+    },
+    getSharePayload(offer) {
+      return {
+        id: offer.id,
+        title: offer.title,
+        department: offer.department,
+        location: offer.location,
+        date: offer.date,
+        type: offer.type,
+        workMode: offer.location === 'Remote' ? 'Remote' : 'Hybride',
+        salary: offer.type === 'Stage' ? 'Indemnité de stage' : 'À discuter',
+        experience: offer.type === 'Stage' ? 'Sans expérience' : '1-2 ans',
+        pageColor: '#F7C902',
+        welcomeMsg: 'Rejoignez notre équipe et contribuez à des projets à fort impact.',
+        visibility: 'link',
+        deadline: '',
+        company: 'NovaHire',
+        description: `Nous recherchons un(e) ${offer.title} expérimenté(e) pour rejoindre notre équipe. Vous serez responsable du développement de fonctionnalités de qualité et de la collaboration avec les différentes équipes.`,
+        benefits: [
+          'Développement dynamique et innovant',
+          'Utilisation de technologies modernes',
+          'Formation continue et évolution de carrière',
+          'Travail en équipe avec méthodologies Agile'
+        ],
+        skills: [offer.type, offer.department, 'Communication', 'Esprit d\'équipe'],
+        candidatureFields: [
+          { id: 1, name: 'Prénom & Nom', type: 'Texte', enabled: true, required: true },
+          { id: 2, name: 'Email', type: 'Email', enabled: true, required: true },
+          { id: 3, name: 'Téléphone', type: 'Téléphone', enabled: true, required: false },
+          { id: 4, name: 'LinkedIn', type: 'URL', enabled: true, required: false },
+          { id: 5, name: 'Portfolio / GitHub', type: 'URL', enabled: false, required: false },
+          { id: 6, name: 'Lettre de motivation', type: 'Texte long', enabled: true, required: false },
+          { id: 7, name: 'Années d\'expérience', type: 'Nombre', enabled: false, required: false },
+          { id: 8, name: 'Disponibilité', type: 'Date', enabled: false, required: false }
+        ],
+        requiredDocs: [
+          { id: 1, name: 'CV (PDF obligatoire)', required: true },
+          { id: 2, name: 'Lettre de motivation', required: false },
+          { id: 3, name: 'Diplômes', required: false },
+          { id: 4, name: 'Portfolio', required: false }
+        ]
+      }
+    },
     deleteOffer(id) {
       if (confirm('Supprimer cette offre ?')) {
         this.offers = this.offers.filter(o => o.id !== id)
       }
     },
     copyLink(offer) {
-      const link = `https://novahire.tn/offres/${offer.id}`
+      const token = this.createShareToken()
+      const currentLinks = JSON.parse(localStorage.getItem('publicOfferLinks') || '{}')
+      currentLinks[token] = this.getSharePayload(offer)
+      localStorage.setItem('publicOfferLinks', JSON.stringify(currentLinks))
+
+      const link = `${window.location.origin}/shared-job/${token}`
       navigator.clipboard.writeText(link).catch(() => {})
       this.showToast = true
       setTimeout(() => { this.showToast = false }, 2500)
@@ -228,25 +261,8 @@ export default {
 * { box-sizing: border-box; margin: 0; padding: 0; }
 .dashboard-layout { display: flex; min-height: 100vh; background: #F4F6FA; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
 
-.sidebar { width: 250px; background: #0D1821; display: flex; flex-direction: column; position: fixed; top: 0; left: 0; bottom: 0; z-index: 100; overflow: hidden; }
-.sidebar-header { display: flex; align-items: center; gap: 10px; padding: 20px 14px; border-bottom: 1px solid rgba(255,255,255,.07); }
-.sidebar-logo { width: 36px; height: 36px; border-radius: 8px; object-fit: cover; flex-shrink: 0; }
-.sidebar-brand { flex: 1; }
-.brand-name { display: block; color: #F7C902; font-weight: 700; font-size: 16px; }
-.brand-role { display: block; color: rgba(255,255,255,.4); font-size: 10px; }
-.sidebar-nav { flex: 1; padding: 12px 8px; display: flex; flex-direction: column; gap: 2px; }
-.nav-item { display: flex; align-items: center; gap: 12px; padding: 11px 12px; border-radius: 9px; color: rgba(255,255,255,.5); text-decoration: none; font-size: 13px; font-weight: 500; transition: all .2s; white-space: nowrap; }
-.nav-item svg { width: 18px; height: 18px; flex-shrink: 0; }
-.nav-item:hover, .nav-item.active { background: rgba(247,201,2,.12); color: #F7C902; }
-.sidebar-footer { padding: 14px; border-top: 1px solid rgba(255,255,255,.07); display: flex; align-items: center; gap: 10px; }
-.user-avatar-sm { width: 34px; height: 34px; border-radius: 50%; background: linear-gradient(135deg,#F7C902,#D4A50E); display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 12px; color: #0D1821; flex-shrink: 0; }
-.user-details { flex: 1; overflow: hidden; }
-.user-name { display: block; color: white; font-size: 12px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.user-company { display: block; color: rgba(255,255,255,.35); font-size: 10px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.logout-btn { background: none; border: none; color: rgba(255,255,255,.35); cursor: pointer; }
-.logout-btn svg { width: 16px; height: 16px; }
-
-.main-content { margin-left: 250px; flex: 1; display: flex; flex-direction: column; }
+.main-content { margin-left: 250px; flex: 1; display: flex; flex-direction: column; transition: margin-left .3s ease; }
+.main-content.collapsed { margin-left: 96px; }
 .topbar { background: white; padding: 18px 28px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #EBEBEB; position: sticky; top: 0; z-index: 50; }
 .page-title { font-size: 20px; font-weight: 700; color: #0D1821; }
 .page-subtitle { font-size: 12px; color: #95A5A6; margin-top: 2px; }
@@ -308,6 +324,8 @@ export default {
 .offer-card-title { font-size: 15px; font-weight: 700; color: #0D1821; }
 .offer-card-meta { display: flex; flex-direction: column; gap: 4px; }
 .offer-card-meta span { font-size: 11px; color: #95A5A6; }
+.meta-item { display: flex; align-items: center; gap: 5px; }
+.meta-item svg { width: 12px; height: 12px; flex-shrink: 0; }
 .offer-card-tags { display: flex; gap: 6px; flex-wrap: wrap; }
 .dept-chip { background: #F0F4FF; color: #3B5BDB; font-size: 10px; font-weight: 700; padding: 3px 9px; border-radius: 20px; }
 .offer-card-footer { display: flex; justify-content: space-between; align-items: center; margin-top: auto; }

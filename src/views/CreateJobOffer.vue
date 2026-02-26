@@ -1,27 +1,13 @@
 <template>
   <div class="dashboard-layout">
-    <aside class="sidebar">
-      <div class="sidebar-header">
-        <img src="@/assets/Logo_NovaHire.jpeg" alt="NovaHire" class="sidebar-logo" />
-        <div class="sidebar-brand">
-          <span class="brand-name">NovaHire</span>
-          <span class="brand-role">Espace Recruteur</span>
-        </div>
-      </div>
-      <nav class="sidebar-nav">
-        <router-link to="/dashboard" class="nav-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>Tableau de bord</router-link>
-        <router-link to="/offres" class="nav-item active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>Offres d'emploi</router-link>
-        <router-link to="/candidatures" class="nav-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>Candidatures</router-link>
-        <router-link to="/rapports" class="nav-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>Rapports & Export</router-link>
-      </nav>
-      <div class="sidebar-footer">
-        <div class="user-avatar-sm">AB</div>
-        <div class="user-details"><span class="user-name">Ahmed Ben Ali</span><span class="user-company">TechCorp Tunisia</span></div>
-        <button class="logout-btn" @click="$router.push('/connexion')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg></button>
-      </div>
-    </aside>
+    <Sidebar
+      active-item="offres"
+      :collapsible="true"
+      :collapsed="sidebarCollapsed"
+      @toggle-collapse="sidebarCollapsed = !sidebarCollapsed"
+    />
 
-    <main class="main-content">
+    <main class="main-content" :class="{ collapsed: sidebarCollapsed }">
       <header class="topbar">
         <div class="topbar-left">
           <button class="back-btn" @click="$router.push('/offres')">
@@ -48,7 +34,10 @@
       <!-- Steps -->
       <div class="steps-bar">
         <div class="step" v-for="(s, i) in steps" :key="i" :class="{ active: currentStep === i, done: currentStep > i }" @click="currentStep = i">
-          <div class="step-num">{{ currentStep > i ? '✓' : i + 1 }}</div>
+          <div class="step-num">
+            <svg v-if="currentStep > i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+            <span v-else>{{ i + 1 }}</span>
+          </div>
           <span>{{ s }}</span>
         </div>
       </div>
@@ -203,15 +192,24 @@
                 <div class="radio-group">
                   <label class="radio-item">
                     <input type="radio" v-model="form.visibility" value="public" />
-                    <span>🌍 Public – visible sur notre site carrières</span>
+                    <span class="visibility-label">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                      Public – visible sur notre site carrières
+                    </span>
                   </label>
                   <label class="radio-item">
                     <input type="radio" v-model="form.visibility" value="link" />
-                    <span>🔗 Lien uniquement – accessible seulement par lien</span>
+                    <span class="visibility-label">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+                      Lien uniquement – accessible seulement par lien
+                    </span>
                   </label>
                   <label class="radio-item">
                     <input type="radio" v-model="form.visibility" value="private" />
-                    <span>🔒 Privé – brouillon interne</span>
+                    <span class="visibility-label">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="10" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                      Privé – brouillon interne
+                    </span>
                   </label>
                 </div>
               </div>
@@ -248,7 +246,10 @@
                 <h2 class="preview-title">{{ form.title || 'Titre du poste' }}</h2>
                 <div class="preview-tags">
                   <span v-if="form.type">{{ form.type }}</span>
-                  <span v-if="form.location">📍 {{ form.location }}</span>
+                  <span v-if="form.location" class="location-tag">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                    {{ form.location }}
+                  </span>
                   <span v-if="form.workMode">{{ form.workMode }}</span>
                 </div>
               </div>
@@ -276,10 +277,16 @@
 </template>
 
 <script>
+import Sidebar from '@/components/Sidebar.vue'
+
 export default {
   name: 'CreateJobOffer',
+  components: {
+    Sidebar
+  },
   data() {
     return {
+      sidebarCollapsed: false,
       currentStep: 0,
       showToast: false,
       toastMsg: '',
@@ -336,9 +343,9 @@ export default {
     },
     removeSkill(i) { this.form.skills.splice(i, 1) },
     formatText(cmd) {},
-    saveDraft() { this.toast('✅ Brouillon sauvegardé !') },
-    publishOffer() { this.toast('🚀 Offre publiée avec succès !') },
-    copyPublicLink() { this.toast('🔗 Lien copié !') },
+    saveDraft() { this.toast('Brouillon sauvegardé avec succès.') },
+    publishOffer() { this.toast('Offre publiée avec succès.') },
+    copyPublicLink() { this.toast('Lien public copié.') },
     toast(msg) {
       this.toastMsg = msg
       this.showToast = true
@@ -352,25 +359,8 @@ export default {
 * { box-sizing: border-box; margin: 0; padding: 0; }
 .dashboard-layout { display: flex; min-height: 100vh; background: #F4F6FA; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
 
-.sidebar { width: 250px; background: #0D1821; display: flex; flex-direction: column; position: fixed; top: 0; left: 0; bottom: 0; z-index: 100; overflow: hidden; }
-.sidebar-header { display: flex; align-items: center; gap: 10px; padding: 20px 14px; border-bottom: 1px solid rgba(255,255,255,.07); }
-.sidebar-logo { width: 36px; height: 36px; border-radius: 8px; object-fit: cover; flex-shrink: 0; }
-.sidebar-brand { flex: 1; }
-.brand-name { display: block; color: #F7C902; font-weight: 700; font-size: 16px; }
-.brand-role { display: block; color: rgba(255,255,255,.4); font-size: 10px; }
-.sidebar-nav { flex: 1; padding: 12px 8px; display: flex; flex-direction: column; gap: 2px; }
-.nav-item { display: flex; align-items: center; gap: 12px; padding: 11px 12px; border-radius: 9px; color: rgba(255,255,255,.5); text-decoration: none; font-size: 13px; font-weight: 500; transition: all .2s; white-space: nowrap; }
-.nav-item svg { width: 18px; height: 18px; flex-shrink: 0; }
-.nav-item:hover, .nav-item.active { background: rgba(247,201,2,.12); color: #F7C902; }
-.sidebar-footer { padding: 14px; border-top: 1px solid rgba(255,255,255,.07); display: flex; align-items: center; gap: 10px; }
-.user-avatar-sm { width: 34px; height: 34px; border-radius: 50%; background: linear-gradient(135deg,#F7C902,#D4A50E); display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 12px; color: #0D1821; flex-shrink: 0; }
-.user-details { flex: 1; overflow: hidden; }
-.user-name { display: block; color: white; font-size: 12px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.user-company { display: block; color: rgba(255,255,255,.35); font-size: 10px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.logout-btn { background: none; border: none; color: rgba(255,255,255,.35); cursor: pointer; }
-.logout-btn svg { width: 16px; height: 16px; }
-
-.main-content { margin-left: 250px; flex: 1; display: flex; flex-direction: column; }
+.main-content { margin-left: 250px; flex: 1; display: flex; flex-direction: column; transition: margin-left .3s ease; }
+.main-content.collapsed { margin-left: 96px; }
 .topbar { background: white; padding: 16px 28px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #EBEBEB; position: sticky; top: 0; z-index: 50; gap: 16px; flex-wrap: wrap; }
 .topbar-left { display: flex; align-items: center; gap: 16px; }
 .back-btn { display: flex; align-items: center; gap: 6px; background: none; border: none; color: #95A5A6; font-size: 13px; cursor: pointer; font-weight: 500; padding: 0; }
@@ -390,6 +380,7 @@ export default {
 .step { display: flex; align-items: center; gap: 10px; padding: 8px 20px 8px 0; cursor: pointer; position: relative; }
 .step:not(:last-child)::after { content: '→'; position: absolute; right: 4px; color: #E0E0E0; font-size: 14px; }
 .step-num { width: 28px; height: 28px; border-radius: 50%; border: 2px solid #E0E0E0; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; color: #95A5A6; background: white; flex-shrink: 0; transition: all .2s; }
+.step-num svg { width: 14px; height: 14px; }
 .step span { font-size: 12px; color: #95A5A6; font-weight: 500; white-space: nowrap; }
 .step.active .step-num { border-color: #F7C902; background: #F7C902; color: #0D1821; }
 .step.active span { color: #0D1821; font-weight: 700; }
@@ -445,6 +436,8 @@ export default {
 
 .radio-group { display: flex; flex-direction: column; gap: 10px; }
 .radio-item { display: flex; align-items: center; gap: 10px; font-size: 13px; color: #0D1821; cursor: pointer; padding: 10px 14px; border: 1px solid #E0E0E0; border-radius: 8px; transition: border .2s; }
+.visibility-label { display: flex; align-items: center; gap: 8px; }
+.visibility-label svg { width: 14px; height: 14px; flex-shrink: 0; color: #666; }
 .radio-item:has(input:checked) { border-color: #F7C902; background: #FEFEF8; }
 .radio-item input { accent-color: #F7C902; }
 
@@ -466,6 +459,8 @@ export default {
 .preview-title { font-size: 18px; font-weight: 800; color: #0D1821; margin: 4px 0 10px; }
 .preview-tags { display: flex; flex-wrap: wrap; gap: 6px; }
 .preview-tags span { background: rgba(255,255,255,.7); font-size: 11px; font-weight: 600; padding: 3px 9px; border-radius: 20px; color: #0D1821; }
+.location-tag { display: flex; align-items: center; gap: 4px; }
+.location-tag svg { width: 12px; height: 12px; flex-shrink: 0; }
 .preview-body { padding: 16px 20px; }
 .preview-desc { font-size: 12px; color: #555; line-height: 1.6; }
 .preview-skills { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }

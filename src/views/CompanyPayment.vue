@@ -27,7 +27,7 @@
 </template>
 
 <script>
-import logoUrl from '@/assets/Logo_NovaHire.jpeg'
+import logoUrl from '@/assets/Logo_NovaHire.png'
 
 export default {
   name: 'CompanyPayment',

@@ -1,5 +1,5 @@
 <template>
-  <div class="auth-container">
+  <div class="auth-container auth-scaled">
     <div class="auth-card">
       <!-- Header -->
       <div class="auth-header">
@@ -202,7 +202,7 @@
 </template>
 
 <script>
-import logoUrl from '@/assets/Logo_NovaHire.jpeg'
+import logoUrl from '@/assets/Logo_NovaHire.png'
 
 export default {
   name: 'RegisterCandidate',
@@ -389,14 +389,13 @@ export default {
 }
 
 .logo {
-  height: 140px;
+  height: 80px;
   margin-bottom: 18px;
   object-fit: contain;
   filter: drop-shadow(0 4px 8px rgba(247, 201, 2, 0.2));
 }
-
-.auth-motto {
-  color: #666;
+.auth-container.auth-scaled {
+  overflow-x: hidden;
   margin: 6px 0 0 0;
   font-size: 11px;
   text-transform: uppercase;
@@ -479,6 +478,10 @@ export default {
   font-size: 13px;
   margin-bottom: 6px;
   display: block;
+}
+
+.auth-container.auth-scaled {
+  overflow-x: hidden;
 }
 
 .required {
@@ -607,12 +610,12 @@ export default {
 }
 
 .auth-link:hover {
+  box-sizing: border-box;
   color: #0D1821;
   text-decoration: underline;
 }
-
-.form-group.checkbox .auth-link {
-  font-weight: 500;
+.auth-container.auth-scaled {
+  overflow-x: hidden;
 }
 
 .btn-submit {

@@ -51,7 +51,7 @@
 </template>
 
 <script>
-import logoUrl from '@/assets/Logo_NovaHire.jpeg'
+import logoUrl from '@/assets/Logo_NovaHire.png'
 import authService from '@/services/authService'
 
 export default {
@@ -118,7 +118,7 @@ export default {
 }
 
 .logo {
-  height: 140px;
+  height: 80px;
   margin-bottom: 18px;
   object-fit: contain;
   filter: drop-shadow(0 4px 8px rgba(247, 201, 2, 0.2));
@@ -251,7 +251,7 @@ export default {
   }
 
   .logo {
-    height: 90px;
+    height: 80px;
   }
 }
 </style>

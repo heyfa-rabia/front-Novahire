@@ -1,53 +1,18 @@
 <template>
   <div class="dashboard-layout">
-    <!-- Sidebar -->
-    <aside class="sidebar" :class="{ collapsed: sidebarCollapsed }">
-      <div class="sidebar-header">
-        <img src="@/assets/Logo_NovaHire.jpeg" alt="NovaHire" class="sidebar-logo" />
-        <div class="sidebar-brand" v-if="!sidebarCollapsed">
-          <span class="brand-name">NovaHire</span>
-          <span class="brand-role">Espace Recruteur</span>
-        </div>
-        <button class="collapse-btn" @click="sidebarCollapsed = !sidebarCollapsed">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
-        </button>
-      </div>
-      <nav class="sidebar-nav">
-        <router-link to="/dashboard" class="nav-item active">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
-          <span v-if="!sidebarCollapsed">Tableau de bord</span>
-        </router-link>
-        <router-link to="/offres" class="nav-item">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
-          <span v-if="!sidebarCollapsed">Offres d'emploi</span>
-        </router-link>
-        <router-link to="/candidatures" class="nav-item">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-          <span v-if="!sidebarCollapsed">Candidatures</span>
-        </router-link>
-        <router-link to="/rapports" class="nav-item">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
-          <span v-if="!sidebarCollapsed">Rapports & Export</span>
-        </router-link>
-      </nav>
-      <div class="sidebar-footer">
-        <div class="user-avatar-sm">AB</div>
-        <div class="user-details" v-if="!sidebarCollapsed">
-          <span class="user-name">Ahmed Ben Ali</span>
-          <span class="user-company">TechCorp Tunisia</span>
-        </div>
-        <button class="logout-btn" @click="$router.push('/connexion')" v-if="!sidebarCollapsed" title="Déconnexion">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
-        </button>
-      </div>
-    </aside>
+    <Sidebar
+      active-item="dashboard"
+      :collapsible="true"
+      :collapsed="sidebarCollapsed"
+      @toggle-collapse="sidebarCollapsed = !sidebarCollapsed"
+    />
 
     <!-- Main -->
     <main class="main-content" :class="{ 'ml-collapsed': sidebarCollapsed }">
       <header class="topbar">
         <div>
           <h1 class="page-title">Tableau de bord</h1>
-          <p class="page-subtitle">Bienvenue, Ahmed Ben Ali 👋</p>
+          <p class="page-subtitle">Bienvenue, Ahmed Ben Ali</p>
         </div>
         <div class="topbar-right">
           <button class="btn-primary" @click="$router.push('/offres/nouvelle')">
@@ -104,7 +69,7 @@
               <h3><span class="ia-chip">IA</span> Analyses récentes</h3>
             </div>
             <div class="ai-item" v-for="a in aiActivities" :key="a.id">
-              <span class="ai-emoji">🤖</span>
+              <span class="ai-emoji"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="10" rx="2"/><circle cx="9" cy="16" r="1"/><circle cx="15" cy="16" r="1"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span>
               <div class="ai-info">
                 <div class="ai-title">{{ a.title }}</div>
                 <div class="ai-time">{{ a.time }}</div>
@@ -165,8 +130,13 @@
 </template>
 
 <script>
+import Sidebar from '@/components/Sidebar.vue'
+
 export default {
   name: 'RecruiterDashboard',
+  components: {
+    Sidebar
+  },
   data() {
     return {
       sidebarCollapsed: false,
@@ -216,50 +186,6 @@ export default {
   background: #F4F6FA;
   font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
 }
-
-/* ── SIDEBAR ── */
-.sidebar {
-  width: 250px; background: #0D1821;
-  display: flex; flex-direction: column;
-  position: fixed; top: 0; left: 0; bottom: 0;
-  transition: width .3s; overflow: hidden; z-index: 100;
-}
-.sidebar.collapsed { width: 68px; }
-.sidebar-header {
-  display: flex; align-items: center; gap: 10px;
-  padding: 20px 14px; border-bottom: 1px solid rgba(255,255,255,.07);
-}
-.sidebar-logo { width: 36px; height: 36px; border-radius: 8px; object-fit: cover; flex-shrink: 0; }
-.sidebar-brand { flex: 1; overflow: hidden; }
-.brand-name { display: block; color: #F7C902; font-weight: 700; font-size: 16px; white-space: nowrap; }
-.brand-role { display: block; color: rgba(255,255,255,.4); font-size: 10px; white-space: nowrap; }
-.collapse-btn { margin-left: auto; background: none; border: none; color: rgba(255,255,255,.4); cursor: pointer; flex-shrink: 0; }
-.collapse-btn svg { width: 18px; height: 18px; }
-
-.sidebar-nav { flex: 1; padding: 12px 8px; display: flex; flex-direction: column; gap: 2px; }
-.nav-item {
-  display: flex; align-items: center; gap: 12px; padding: 11px 12px;
-  border-radius: 9px; color: rgba(255,255,255,.5);
-  text-decoration: none; font-size: 13px; font-weight: 500;
-  transition: all .2s; white-space: nowrap;
-}
-.nav-item svg { width: 18px; height: 18px; flex-shrink: 0; }
-.nav-item:hover, .nav-item.active { background: rgba(247,201,2,.12); color: #F7C902; }
-
-.sidebar-footer {
-  padding: 14px; border-top: 1px solid rgba(255,255,255,.07);
-  display: flex; align-items: center; gap: 10px;
-}
-.user-avatar-sm {
-  width: 34px; height: 34px; border-radius: 50%; background: linear-gradient(135deg,#F7C902,#D4A50E);
-  display: flex; align-items: center; justify-content: center;
-  font-weight: 700; font-size: 12px; color: #0D1821; flex-shrink: 0;
-}
-.user-details { flex: 1; overflow: hidden; }
-.user-name { display: block; color: white; font-size: 12px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.user-company { display: block; color: rgba(255,255,255,.35); font-size: 10px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.logout-btn { background: none; border: none; color: rgba(255,255,255,.35); cursor: pointer; }
-.logout-btn svg { width: 16px; height: 16px; }
 
 /* ── MAIN ── */
 .main-content { margin-left: 250px; flex: 1; display: flex; flex-direction: column; transition: margin-left .3s; }
@@ -351,7 +277,8 @@ export default {
 
 .ai-item { display: flex; align-items: center; gap: 10px; padding: 9px 0; border-bottom: 1px solid #F4F6FA; }
 .ai-item:last-child { border-bottom: none; }
-.ai-emoji { font-size: 18px; }
+.ai-emoji { width: 20px; height: 20px; color: #6C63FF; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.ai-emoji svg { width: 18px; height: 18px; }
 .ai-info { flex: 1; }
 .ai-title { font-size: 12px; font-weight: 600; color: #0D1821; }
 .ai-time { font-size: 10px; color: #95A5A6; margin-top: 1px; }
