@@ -37,6 +37,9 @@
             <p>Publiez et gérez vos offres</p>
           </div>
         </div>
+        <router-link to="/superadmin/connexion" class="superadmin-link">
+          Accès SuperAdmin sécurisé
+        </router-link>
       </div>
 
       <!-- Formulaire de connexion -->
@@ -155,6 +158,10 @@ export default {
 
       // TODO: Appel API AuthService.login()
       setTimeout(() => {
+        const storedRole = this.selectedRole === 'company' ? 'company' : 'recruiter'
+        localStorage.setItem('userRole', storedRole)
+        localStorage.setItem('authToken', 'demo-session-token')
+
         this.successMessage = 'Connexion réussie!'
         setTimeout(() => {
           this.$router.push('/dashboard')
@@ -253,6 +260,25 @@ export default {
   grid-template-columns: 1fr 1fr;
   gap: 20px;
   margin-bottom: 20px;
+}
+
+.superadmin-link {
+  margin-top: 8px;
+  display: inline-flex;
+  color: #0D1821;
+  border: 1px solid #E0E0E0;
+  border-radius: 8px;
+  text-decoration: none;
+  padding: 8px 12px;
+  font-size: 12px;
+  font-weight: 700;
+  transition: all 0.2s;
+}
+
+.superadmin-link:hover {
+  border-color: #40C9A2;
+  color: #227D64;
+  background: #EFFFFA;
 }
 
 .role-card {

@@ -1,5 +1,5 @@
 <template>
-  <div class="dashboard-layout">
+  <div class="dashboard-layout" :style="themeVars">
     <Sidebar
       active-item="rapports"
       :collapsible="true"
@@ -82,7 +82,7 @@
                 <circle cx="50" cy="50" r="40" fill="none" stroke="#F4F6FA" stroke-width="16"/>
                 <circle cx="50" cy="50" r="40" fill="none" stroke="#11998e" stroke-width="16"
                   stroke-dasharray="100 151" stroke-dashoffset="-27" transform="rotate(-90 50 50)"/>
-                <circle cx="50" cy="50" r="40" fill="none" stroke="#F7C902" stroke-width="16"
+                <circle cx="50" cy="50" r="40" fill="none" :stroke="accentColor" stroke-width="16"
                   stroke-dasharray="62 151" stroke-dashoffset="-127" transform="rotate(-90 50 50)"/>
                 <circle cx="50" cy="50" r="40" fill="none" stroke="#e74c3c" stroke-width="16"
                   stroke-dasharray="40 151" transform="rotate(-90 50 50)"/>
@@ -167,24 +167,32 @@ export default {
     Sidebar
   },
   data() {
+    const storedRole = (localStorage.getItem('userRole') || '').toLowerCase()
+    const isCompanyOwner = storedRole === 'company' || storedRole === 'admin'
+    const accentColor = isCompanyOwner ? '#00A7E1' : '#F7C902'
+    const accentDark = isCompanyOwner ? '#0077B6' : '#D4A50E'
+
     return {
       sidebarCollapsed: false,
+      isCompanyOwner,
+      accentColor,
+      accentDark,
       selectedOffer: '',
       dateFrom: '2026-02-01',
       dateTo: '2026-02-22',
       showToast: false,
       toastMsg: '',
       kpis: [
-        { label: 'Total candidatures', value: '147', bg: 'linear-gradient(135deg,#0D1821,#2C3E50)', icon: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#F7C902" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>' },
+        { label: 'Total candidatures', value: '147', bg: 'linear-gradient(135deg,#0D1821,#2C3E50)', icon: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="${accentColor}" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>` },
         { label: 'CV analysés par IA', value: '89', bg: 'linear-gradient(135deg,#6C63FF,#4A47A3)', icon: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/></svg>' },
-        { label: 'Taux de présélection', value: '23%', bg: 'linear-gradient(135deg,#F7C902,#D4A50E)', icon: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0D1821" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>' },
+        { label: 'Taux de présélection', value: '23%', bg: `linear-gradient(135deg,${accentColor},${accentDark})`, icon: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="${isCompanyOwner ? '#FFFFFF' : '#0D1821'}" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>` },
         { label: 'Score IA moyen', value: '74%', bg: 'linear-gradient(135deg,#11998e,#38ef7d)', icon: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>' },
         { label: 'Temps moyen analyse', value: '< 2 min', bg: 'linear-gradient(135deg,#e74c3c,#c0392b)', icon: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>' },
       ],
       pipelineData: [
         { name: 'Nouvelles', count: 58, color: '#E0E0E0' },
         { name: 'Analysées IA', count: 89, color: '#6C63FF' },
-        { name: 'Présélectionnées', count: 34, color: '#F7C902' },
+        { name: 'Présélectionnées', count: 34, color: accentColor },
         { name: 'En entretien', count: 12, color: '#11998e' },
         { name: 'Offre envoyée', count: 4, color: '#0D1821' },
         { name: 'Refusées', count: 47, color: '#e74c3c' },
@@ -202,7 +210,7 @@ export default {
         { title: 'Chef de projet IT', count: 15 },
       ],
       insights: [
-        { icon: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#D4A50E" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>', title: 'Compétence la plus demandée', value: 'Vue.js / TypeScript', desc: 'Présente dans 78% des profils analysés' },
+        { icon: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="${accentDark}" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>`, title: 'Compétence la plus demandée', value: 'Vue.js / TypeScript', desc: 'Présente dans 78% des profils analysés' },
         { icon: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6C63FF" stroke-width="2"><polyline points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>', title: 'Pic de candidatures', value: 'Lundi 09h-11h', desc: 'Meilleur moment pour publier vos offres' },
         { icon: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#27AE60" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>', title: 'Offre la plus attractive', value: 'Stage PFE – IA', desc: '62 candidatures en 18 jours' },
         { icon: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2980B9" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>', title: 'Taux de conversion IA', value: '39% recommandés', desc: 'Des candidats ont passé le seuil IA (75%)' },
@@ -216,7 +224,14 @@ export default {
   },
   computed: {
     totalCandidates() { return this.pipelineData.reduce((s, i) => s + i.count, 0) },
-    maxPipeline() { return Math.max(...this.pipelineData.map(p => p.count)) }
+    maxPipeline() { return Math.max(...this.pipelineData.map(p => p.count)) },
+    themeVars() {
+      return {
+        '--accent-color': this.accentColor,
+        '--accent-dark': this.accentDark,
+        '--accent-contrast': this.isCompanyOwner ? '#FFFFFF' : '#0D1821'
+      }
+    }
   },
   methods: {
     exportData(format) {
@@ -280,7 +295,7 @@ export default {
 .range-bar { height: 6px; background: #F4F6FA; border-radius: 3px; }
 .range-fill { height: 100%; border-radius: 3px; }
 .range-fill.high { background: #11998e; }
-.range-fill.mid { background: #F7C902; }
+.range-fill.mid { background: var(--accent-color); }
 .range-fill.low { background: #e74c3c; }
 
 .donut-wrap { display: flex; justify-content: center; position: relative; }
@@ -290,14 +305,14 @@ export default {
 .top-offers { display: flex; flex-direction: column; gap: 10px; }
 .top-offer-item { display: flex; align-items: center; gap: 12px; }
 .rank { width: 24px; height: 24px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 800; flex-shrink: 0; }
-.rank-1 { background: #F7C902; color: #0D1821; }
+.rank-1 { background: var(--accent-color); color: var(--accent-contrast); }
 .rank-2 { background: #E0E0E0; color: #666; }
 .rank-3 { background: #FDE3A7; color: #856404; }
 .rank-4, .rank-5 { background: #F4F6FA; color: #95A5A6; }
 .top-offer-info { flex: 1; }
 .top-offer-title { font-size: 12px; font-weight: 600; color: #0D1821; margin-bottom: 4px; }
 .top-offer-bar { height: 4px; background: #F4F6FA; border-radius: 2px; }
-.top-offer-fill { height: 100%; background: linear-gradient(90deg,#F7C902,#D4A50E); border-radius: 2px; }
+.top-offer-fill { height: 100%; background: linear-gradient(90deg,var(--accent-color),var(--accent-dark)); border-radius: 2px; }
 .top-offer-count { font-size: 13px; font-weight: 800; color: #0D1821; min-width: 24px; text-align: right; }
 
 .insights-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 16px; }

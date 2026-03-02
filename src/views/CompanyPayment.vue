@@ -57,11 +57,13 @@ export default {
 
       await new Promise(resolve => setTimeout(resolve, 1200))
 
-      this.successMessage = 'Paiement validé. Redirection vers la connexion...'
+      this.successMessage = 'Paiement validé. Redirection vers votre espace admin...'
       this.isLoading = false
 
       setTimeout(() => {
-        this.$router.push('/connexion?registered=true&paid=true')
+        localStorage.setItem('userRole', 'company')
+        localStorage.setItem('authToken', 'demo-session-token')
+        this.$router.push('/dashboard')
       }, 1200)
     }
   }

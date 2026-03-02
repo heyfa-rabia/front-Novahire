@@ -1,5 +1,5 @@
 <template>
-  <div class="dashboard-layout">
+  <div class="dashboard-layout" :style="themeVars">
     <Sidebar
       active-item="dashboard"
       :collapsible="true"
@@ -67,6 +67,7 @@
           <div class="card">
             <div class="card-head">
               <h3><span class="ia-chip">IA</span> Analyses récentes</h3>
+              <router-link to="/candidatures" class="see-all">Voir tout →</router-link>
             </div>
             <div class="ai-item" v-for="a in aiActivities" :key="a.id">
               <span class="ai-emoji"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="10" rx="2"/><circle cx="9" cy="16" r="1"/><circle cx="15" cy="16" r="1"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span>
@@ -114,7 +115,7 @@
               <div class="score-ring">
                 <svg viewBox="0 0 36 36">
                   <circle cx="18" cy="18" r="15" fill="none" stroke="#F4F6FA" stroke-width="3"/>
-                  <circle cx="18" cy="18" r="15" fill="none" stroke="#F7C902" stroke-width="3"
+                  <circle cx="18" cy="18" r="15" fill="none" :stroke="accentColor" stroke-width="3"
                     :stroke-dasharray="`${c.score * 0.942} 94.2`"
                     stroke-linecap="round"
                     transform="rotate(-90 18 18)"/>
@@ -138,11 +139,19 @@ export default {
     Sidebar
   },
   data() {
+    const storedRole = (localStorage.getItem('userRole') || '').toLowerCase()
+    const isCompanyOwner = storedRole === 'company' || storedRole === 'admin'
+    const accentColor = isCompanyOwner ? '#00A7E1' : '#F7C902'
+    const accentDark = isCompanyOwner ? '#0077B6' : '#D4A50E'
+
     return {
       sidebarCollapsed: false,
+      accentColor,
+      accentDark,
+      isCompanyOwner,
       stats: [
-        { label: 'Offres actives', value: 12, trend: 8, bg: 'linear-gradient(135deg,#F7C902,#D4A50E)', icon: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0D1821" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>' },
-        { label: 'Candidatures reçues', value: 147, trend: 23, bg: 'linear-gradient(135deg,#0D1821,#2C3E50)', icon: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#F7C902" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>' },
+        { label: 'Offres actives', value: 12, trend: 8, bg: `linear-gradient(135deg,${accentColor},${accentDark})`, icon: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0D1821" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>' },
+        { label: 'Candidatures reçues', value: 147, trend: 23, bg: 'linear-gradient(135deg,#0D1821,#2C3E50)', icon: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="${accentColor}" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>` },
         { label: 'Analyses IA', value: 89, trend: 45, bg: 'linear-gradient(135deg,#6C63FF,#4A47A3)', icon: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>' },
         { label: 'Entretiens planifiés', value: 8, trend: -5, bg: 'linear-gradient(135deg,#11998e,#38ef7d)', icon: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>' },
       ],
@@ -161,7 +170,7 @@ export default {
       pipeline: [
         { name: 'Reçues', count: 147, pct: 100, color: '#E0E0E0' },
         { name: 'Analysées', count: 89, pct: 61, color: '#6C63FF' },
-        { name: 'Présélect.', count: 34, pct: 23, color: '#F7C902' },
+        { name: 'Présélect.', count: 34, pct: 23, color: accentColor },
         { name: 'Entretien', count: 12, pct: 8, color: '#11998e' },
         { name: 'Offre', count: 4, pct: 3, color: '#0D1821' },
       ],
@@ -170,6 +179,16 @@ export default {
         { id: 2, name: 'Nour El Houda', initials: 'NH', role: 'Data Scientist', score: 88 },
         { id: 3, name: 'Sarra Belhaj', initials: 'SB', role: 'Chef de projet IT', score: 78 },
       ]
+    }
+  },
+  computed: {
+    themeVars() {
+      return {
+        '--accent-color': this.accentColor,
+        '--accent-dark': this.accentDark,
+        '--accent-shadow': this.isCompanyOwner ? 'rgba(0, 167, 225, .35)' : 'rgba(247, 201, 2, .35)',
+        '--accent-contrast': this.isCompanyOwner ? '#FFFFFF' : '#0D1821'
+      }
     }
   },
   methods: {
@@ -202,13 +221,13 @@ export default {
 
 .btn-primary {
   display: flex; align-items: center; gap: 7px;
-  background: linear-gradient(135deg,#F7C902,#D4A50E);
-  color: #0D1821; border: none; border-radius: 8px;
+  background: linear-gradient(135deg,var(--accent-color),var(--accent-dark));
+  color: var(--accent-contrast); border: none; border-radius: 8px;
   padding: 9px 18px; font-size: 13px; font-weight: 700;
   cursor: pointer; transition: all .2s;
 }
 .btn-primary svg { width: 15px; height: 15px; }
-.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(247,201,2,.35); }
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 20px var(--accent-shadow); }
 
 .notif-wrap {
   position: relative; width: 38px; height: 38px;
@@ -218,7 +237,7 @@ export default {
 .notif-wrap svg { width: 18px; height: 18px; color: #0D1821; }
 .notif-badge {
   position: absolute; top: 4px; right: 4px;
-  background: #F7C902; color: #0D1821; font-size: 8px; font-weight: 800;
+  background: var(--accent-color); color: var(--accent-contrast); font-size: 8px; font-weight: 800;
   width: 15px; height: 15px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
 }
 
@@ -256,7 +275,7 @@ export default {
   font-size: 15px; font-weight: 700; color: #0D1821;
   display: flex; align-items: center; gap: 8px;
 }
-.see-all { color: #F7C902; font-size: 12px; font-weight: 600; text-decoration: none; }
+.see-all { color: var(--accent-color); font-size: 12px; font-weight: 600; text-decoration: none; }
 .ia-chip {
   background: linear-gradient(135deg,#6C63FF,#4A47A3); color: white;
   font-size: 9px; font-weight: 700; padding: 2px 6px; border-radius: 4px;
@@ -300,9 +319,9 @@ export default {
 .cand-item:last-child { border-bottom: none; }
 .cand-av {
   width: 36px; height: 36px; border-radius: 50%;
-  background: linear-gradient(135deg,#F7C902,#D4A50E);
+  background: linear-gradient(135deg,var(--accent-color),var(--accent-dark));
   display: flex; align-items: center; justify-content: center;
-  font-weight: 700; font-size: 12px; color: #0D1821; flex-shrink: 0;
+  font-weight: 700; font-size: 12px; color: var(--accent-contrast); flex-shrink: 0;
 }
 .cand-info { flex: 1; }
 .cand-name { font-size: 13px; font-weight: 600; color: #0D1821; }

@@ -1,5 +1,5 @@
 <template>
-  <div class="dashboard-layout">
+  <div class="dashboard-layout" :style="themeVars">
     <Sidebar
       active-item="candidatures"
       :collapsible="true"
@@ -152,8 +152,16 @@ export default {
     Sidebar
   },
   data() {
+    const storedRole = (localStorage.getItem('userRole') || '').toLowerCase()
+    const isCompanyOwner = storedRole === 'company' || storedRole === 'admin'
+    const accentColor = isCompanyOwner ? '#00A7E1' : '#F7C902'
+    const accentDark = isCompanyOwner ? '#0077B6' : '#D4A50E'
+
     return {
       sidebarCollapsed: false,
+      isCompanyOwner,
+      accentColor,
+      accentDark,
       viewMode: 'kanban',
       selectedOffer: 'Développeur Vue.js Senior',
       showAIModal: false,
@@ -175,7 +183,7 @@ export default {
           ]
         },
         {
-          id: 'preselected', title: 'Présélectionnés', color: '#F7C902',
+          id: 'preselected', title: 'Présélectionnés', color: accentColor,
           candidates: [
             { id: 6, name: 'Sarra Belhaj', initials: 'SB', role: 'Senior Vue Developer', skills: ['Vue.js', 'Pinia', 'Vite'], score: 78, date: '15/02/2026', stage: 'preselected', aiSummary: 'Bon niveau, expérience SaaS appréciable', avatarBg: '#FEF9E7' },
           ]
@@ -201,6 +209,14 @@ export default {
     },
     allCandidates() {
       return this.columns.flatMap(col => col.candidates)
+    },
+    themeVars() {
+      return {
+        '--accent-color': this.accentColor,
+        '--accent-dark': this.accentDark,
+        '--accent-contrast': this.isCompanyOwner ? '#FFFFFF' : '#0D1821',
+        '--accent-soft': this.isCompanyOwner ? '#F2FBFF' : '#FEFEF8'
+      }
     }
   },
   methods: {
@@ -209,7 +225,7 @@ export default {
       return s >= 80 ? 'high' : s >= 60 ? 'mid' : 'low'
     },
     getStageColor(stage) {
-      const map = { new: '#95A5A6', analyzed: '#6C63FF', preselected: '#F7C902', interview: '#11998e', rejected: '#e74c3c' }
+      const map = { new: '#95A5A6', analyzed: '#6C63FF', preselected: this.accentColor, interview: '#11998e', rejected: '#e74c3c' }
       return map[stage] || '#95A5A6'
     },
     getStageName(stage) {
@@ -263,7 +279,7 @@ export default {
 .offer-sel { border: 1px solid #E0E0E0; border-radius: 8px; padding: 8px 14px; font-size: 13px; color: #0D1821; background: white; cursor: pointer; }
 .view-toggle { display: flex; gap: 4px; background: white; border: 1px solid #E0E0E0; border-radius: 8px; padding: 4px; }
 .view-toggle button { background: none; border: none; border-radius: 5px; padding: 5px 8px; cursor: pointer; color: #95A5A6; }
-.view-toggle button.active { background: #F7C902; color: #0D1821; }
+.view-toggle button.active { background: var(--accent-color); color: var(--accent-contrast); }
 .view-toggle button svg { width: 16px; height: 16px; display: block; }
 .btn-ia { display: flex; align-items: center; gap: 7px; background: linear-gradient(135deg,#6C63FF,#4A47A3); color: white; border: none; border-radius: 8px; padding: 9px 16px; font-size: 13px; font-weight: 700; cursor: pointer; transition: all .2s; }
 .btn-ia svg { width: 14px; height: 14px; }
@@ -282,7 +298,7 @@ export default {
 .col-body { background: #F4F6FA; border-radius: 0 0 10px 10px; padding: 8px; min-height: 200px; display: flex; flex-direction: column; gap: 8px; }
 
 .cand-card { background: white; border-radius: 10px; box-shadow: 0 1px 6px rgba(0,0,0,.07); cursor: pointer; transition: all .2s; border: 1px solid transparent; }
-.cand-card:hover { box-shadow: 0 4px 16px rgba(0,0,0,.12); border-color: #F7C902; transform: translateY(-2px); }
+.cand-card:hover { box-shadow: 0 4px 16px rgba(0,0,0,.12); border-color: var(--accent-color); transform: translateY(-2px); }
 .cand-card-head { display: flex; align-items: center; gap: 8px; padding: 10px 10px 6px; }
 .cand-avatar { width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 11px; color: #0D1821; flex-shrink: 0; }
 .cand-meta { flex: 1; overflow: hidden; }
@@ -301,7 +317,7 @@ export default {
 .cand-actions { display: flex; gap: 3px; }
 .icon-btn { width: 22px; height: 22px; border: 1px solid #E0E0E0; border-radius: 4px; background: white; cursor: pointer; display: flex; align-items: center; justify-content: center; color: #95A5A6; transition: all .15s; }
 .icon-btn svg { width: 11px; height: 11px; }
-.icon-btn:hover { border-color: #F7C902; color: #F7C902; }
+.icon-btn:hover { border-color: var(--accent-color); color: var(--accent-color); }
 .icon-btn.accept:hover { border-color: #11998e; color: #11998e; }
 .icon-btn.reject:hover { border-color: #e74c3c; color: #e74c3c; }
 
@@ -311,7 +327,7 @@ export default {
 .cand-table thead tr { background: #F9FAFB; border-bottom: 1px solid #EBEBEB; }
 .cand-table th { padding: 12px 16px; text-align: left; font-size: 11px; font-weight: 700; color: #95A5A6; text-transform: uppercase; letter-spacing: .5px; }
 .table-row { border-bottom: 1px solid #F4F6FA; cursor: pointer; transition: background .15s; }
-.table-row:hover { background: #FEFEF8; }
+.table-row:hover { background: var(--accent-soft); }
 .table-row:last-child { border-bottom: none; }
 .cand-table td { padding: 12px 16px; vertical-align: middle; }
 .cand-cell { display: flex; align-items: center; gap: 10px; }
@@ -327,13 +343,13 @@ export default {
 .score-bar { height: 4px; background: #F0F0F0; border-radius: 2px; width: 60px; }
 .score-fill { height: 100%; border-radius: 2px; }
 .score-fill.high { background: #11998e; }
-.score-fill.mid { background: #F7C902; }
+.score-fill.mid { background: var(--accent-color); }
 .score-fill.low { background: #e74c3c; }
 .summary-cell { font-size: 11px; color: #666; max-width: 200px; }
 .stage-badge { font-size: 10px; font-weight: 700; padding: 3px 10px; border-radius: 20px; white-space: nowrap; }
 .date-cell { font-size: 12px; color: #95A5A6; white-space: nowrap; }
 .action-btn { padding: 5px 12px; background: white; border: 1px solid #E0E0E0; border-radius: 6px; font-size: 12px; font-weight: 600; color: #666; cursor: pointer; }
-.action-btn:hover { border-color: #F7C902; color: #F7C902; }
+.action-btn:hover { border-color: var(--accent-color); color: var(--accent-color); }
 
 /* Modal */
 .modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,.5); display: flex; align-items: center; justify-content: center; z-index: 500; }
@@ -342,8 +358,8 @@ export default {
 .modal-box h3 svg { width: 18px; height: 18px; color: #6C63FF; }
 .modal-box p { font-size: 13px; color: #95A5A6; margin-bottom: 24px; }
 .progress-bar { width: 100%; height: 8px; background: #F4F6FA; border-radius: 4px; overflow: hidden; }
-.progress-fill { height: 100%; background: linear-gradient(90deg,#6C63FF,#F7C902); border-radius: 4px; transition: width .3s; }
+.progress-fill { height: 100%; background: linear-gradient(90deg,#6C63FF,var(--accent-color)); border-radius: 4px; transition: width .3s; }
 .progress-text { display: block; font-size: 13px; font-weight: 700; color: #0D1821; margin-top: 8px; }
-.btn-primary { display: inline-flex; align-items: center; gap: 7px; background: linear-gradient(135deg,#F7C902,#D4A50E); color: #0D1821; border: none; border-radius: 8px; padding: 9px 24px; font-size: 13px; font-weight: 700; cursor: pointer; }
+.btn-primary { display: inline-flex; align-items: center; gap: 7px; background: linear-gradient(135deg,var(--accent-color),var(--accent-dark)); color: var(--accent-contrast); border: none; border-radius: 8px; padding: 9px 24px; font-size: 13px; font-weight: 700; cursor: pointer; }
 .mt { margin-top: 20px; }
 </style>

@@ -863,6 +863,9 @@ export default {
           ? 'Inscription réussie! Redirection vers le paiement...'
           : 'Inscription réussie! Redirection...'
         setTimeout(() => {
+          localStorage.setItem('userRole', 'company')
+          localStorage.setItem('authToken', 'demo-session-token')
+
           if (isPaidPlan) {
             this.$router.push({
               name: 'CompanyPayment',
@@ -875,7 +878,7 @@ export default {
             return
           }
 
-          this.$router.push('/connexion?registered=true')
+          this.$router.push('/dashboard')
         }, 2000)
       } catch (error) {
         this.errorMessage = error.message || 'Erreur lors de l\'inscription'

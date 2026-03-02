@@ -2,7 +2,7 @@
   <div class="sidebar-header">
     <div class="logo-stack" v-if="!isCollapsed">
       <img :src="logoUrl" alt="NovaHire" class="sidebar-logo" />
-      <span class="brand-role" v-if="showBrandRole">Espace Recruteur</span>
+      <span class="brand-role" v-if="showBrandRole" :style="roleStyle">{{ roleLabel }}</span>
     </div>
     <div class="sidebar-brand" v-if="!isCollapsed">
       <!-- reserved for optional brand name/content; configure freely -->
@@ -41,11 +41,29 @@ export default {
     showBrandRole: {
       type: Boolean,
       default: true
+    },
+    roleLabel: {
+      type: String,
+      default: 'Espace Recruteur'
+    },
+    accentColor: {
+      type: String,
+      default: '#F7C902'
     }
   },
   data() {
     return {
       logoUrl
+    }
+  },
+  computed: {
+    roleStyle() {
+      const baseColor = this.accentColor
+      const baseRgb = baseColor === '#00A7E1' ? '0, 167, 225' : '247, 201, 2'
+      return {
+        color: '#2b2b2b',
+        background: `rgba(${baseRgb}, 0.12)`
+      }
     }
   }
 }
@@ -92,8 +110,6 @@ export default {
 
 .brand-role {
   display: inline-block;
-  color: #2b2b2b;
-  background: rgba(247, 201, 2, 0.12);
   font-weight: 600;
   font-size: 13px;
   padding: 4px 8px;

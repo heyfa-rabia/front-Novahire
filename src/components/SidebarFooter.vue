@@ -1,6 +1,6 @@
 <template>
   <div class="sidebar-footer" :class="{ collapsed: isCollapsed }">
-    <div class="user-avatar-sm" v-if="!isCollapsed">AB</div>
+    <div class="user-avatar-sm" v-if="!isCollapsed" :style="avatarStyle">AB</div>
     <div class="user-details" v-if="!isCollapsed">
       <span class="user-name">Ahmed Ben Ali</span>
       <span class="user-company">TechCorp Tunisia</span>
@@ -19,6 +19,21 @@ export default {
     isCollapsed: {
       type: Boolean,
       default: false
+    },
+    accentColor: {
+      type: String,
+      default: '#F7C902'
+    },
+    accentDark: {
+      type: String,
+      default: '#D4A50E'
+    }
+  },
+  computed: {
+    avatarStyle() {
+      return {
+        background: `linear-gradient(135deg, ${this.accentColor}, ${this.accentDark})`
+      }
     }
   }
 }
@@ -37,7 +52,6 @@ export default {
   width: 34px;
   height: 34px;
   border-radius: 50%;
-  background: linear-gradient(135deg, #F7C902, #D4A50E);
   display: flex;
   align-items: center;
   justify-content: center;
